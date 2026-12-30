@@ -5,6 +5,8 @@ export interface RemarkInlineSvgOptions {
   className?: string;
   /** Map of regex source strings to replacements, applied to the optimised SVG markup. */
   replace?: Record<string, string>;
+  /** Root directory for resolving root-relative image URLs (starting with `/`). Defaults to `file.cwd` or `process.cwd()`. */
+  root?: string;
 }
 
 declare function remarkInlineSvg(
