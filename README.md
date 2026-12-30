@@ -28,24 +28,10 @@ Plugin that takes SVG images in markdown, optimises them with [SVGO](https://git
 ## Install
 
 This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c).
-In Node.js (version 12 onwards), install with [npm](https://npmjs.com):
+In Node.js (version 16 onwards), install with [npm](https://npmjs.com):
 
 ```sh
 npm install remark-inline-svg
-```
-
-In Deno with [`esm.sh`](https://esm.sh/):
-
-```js
-import inlineSVG from 'https://esm.sh/remark-inline-svg@1';
-```
-
-In browsers with [`esm.sh`](https://esm.sh/):
-
-```html
-<script type="module">
-  import inlineSVG from 'https://esm.sh/remark-inline-svg@1?bundle';
-</script>
 ```
 
 ## Usage
