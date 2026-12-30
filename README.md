@@ -20,6 +20,7 @@ Plugin that takes SVG images in markdown, optimises them with [SVGO](https://git
     - [`replace`](#replace)
     - [`className`](#classname)
     - [`root`](#root)
+    - [`allowScripts`](#allowscripts)
   - [SVGO configuration](#svgo-configuration)
 
 ## Installation
@@ -27,7 +28,7 @@ Plugin that takes SVG images in markdown, optimises them with [SVGO](https://git
 ## Install
 
 This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c).
-In Node.js (version 12.20+, 14.14+, 16.0+, or 18.0+), install with [npm](https://npmjs.com):
+In Node.js (version 12 onwards), install with [npm](https://npmjs.com):
 
 ```sh
 npm install remark-inline-svg
@@ -94,37 +95,19 @@ Cheers
 
 ### Docusaurus
 
-Because `remark-inline-svg` is ESM-only, load it with dynamic `import()` in an async `docusaurus.config.js` and pass options in a nested array. If your SVGs live in Docusaurus's `static/` directory and are referenced with root-relative paths like `/img/diagram.svg`, set `root: 'static'`:
+Because this package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c), load it with a dynamic `import()` in an async `docusaurus.config.js` and pass options in a nested array.
 
-```js
-module.exports = async function createConfig() {
-  const inlineSVG = (await import('remark-inline-svg')).default;
-
-  return {
-    presets: [
-      [
-        '@docusaurus/preset-classic',
-        {
-          docs: {
-            beforeDefaultRemarkPlugins: [
-              [inlineSVG, { suffix: '.svg', root: 'static' }],
-            ],
-          },
-        },
-      ],
-    ],
-  };
-};
-```
+If your SVGs live in Docusaurus's `static/` directory and are referenced with root-relative paths like `/img/diagram.svg`, set `root: 'static'`:
 
 ## Options
 
-| Key                       | Default value         | Description                                                  |
-| ------------------------- | --------------------- | ------------------------------------------------------------ |
-| [`suffix`](#suffix)       | `".inline.svg"`       | The plugin only processes SVG files ending with this value   |
-| [`replace`](#replace)     | `undefined`           | Lets you replace strings within the SVG file                 |
-| [`className`](#className) | `markdown-inline-svg` | class of the wrapper element                                 |
-| [`root`](#root)           | `file.cwd`            | Root directory for resolving root-relative `/` image URLs    |
+| Key                             | Default value         | Description                                                             |
+| ------------------------------- | --------------------- | ----------------------------------------------------------------------- |
+| [`suffix`](#suffix)             | `".inline.svg"`       | The plugin only processes SVG files ending with this value              |
+| [`replace`](#replace)           | `undefined`           | Lets you replace strings within the SVG file                            |
+| [`className`](#className)       | `markdown-inline-svg` | class of the wrapper element                                            |
+| [`root`](#root)                 | `file.cwd`            | Root directory for resolving root-relative `/` image URLs               |
+| [`allowScripts`](#allowscripts) | `false`               | Keeps scripts and event handlers in the SVG files, use at your own risk |
 
 ### `suffix`
 
@@ -161,6 +144,10 @@ The inlined SVG is wrapped in a `<figure>` element, and given a class of `markdo
 
 Directory used to resolve root-relative image URLs starting with `/` (such as `/img/diagram.svg`). Relative paths are resolved from `file.cwd`, which defaults to `process.cwd()`.
 
+### `allowScripts`
+
+`<script>` elements, event handlers and script URIs are stripped from SVGs. Set to `true` to keep them, for example for interactive SVGs. Only do this if you trust every SVG you inline.
+
 ## SVGO configuration
 
 The SVGO configuration is as follows:
@@ -171,17 +158,19 @@ const svgoPlugins = [
     name: 'preset-default',
     params: {
       overrides: {
-        // disable plugins
-        removeTitle: false,
         removeDesc: false,
+        // keep colour casing so `replace` patterns match the source SVG
+        convertColors: { convertCase: false },
       },
     },
   },
   'removeXMLNS',
   'removeDimensions',
-  'sortAttrs',
+  'removeScripts',
 ];
 ```
+
+Setting `allowScripts: true` leaves `removeScripts` out of this list.
 
 TODO:
 

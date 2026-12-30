@@ -6,9 +6,9 @@ const svgoPlugins = [
     name: 'preset-default',
     params: {
       overrides: {
-        // disable plugins
-        removeTitle: false,
         removeDesc: false,
+        // Don't convert colour strings so our `replace` Regex matches the source SVG
+        convertColors: { convertCase: false },
       },
     },
   },
@@ -20,7 +20,10 @@ const inlineSVG = async (node, options) => {
   const { alt, url } = node;
 
   const image = await fs.readFile(url, 'utf-8');
-  const result = await optimize(image, { plugins: svgoPlugins });
+  const plugins = options.allowScripts
+    ? svgoPlugins
+    : [...svgoPlugins, 'removeScripts'];
+  const result = await optimize(image, { plugins });
 
   let { data: html } = result;
 
