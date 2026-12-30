@@ -124,7 +124,7 @@ module.exports = async function createConfig() {
 | [`suffix`](#suffix)       | `".inline.svg"`       | The plugin only processes SVG files ending with this value   |
 | [`replace`](#replace)     | `undefined`           | Lets you replace strings within the SVG file                 |
 | [`className`](#className) | `markdown-inline-svg` | class of the wrapper element                                 |
-| [`root`](#root)           | `process.cwd()`       | Root directory for resolving root-relative `/` image URLs    |
+| [`root`](#root)           | `file.cwd`            | Root directory for resolving root-relative `/` image URLs    |
 
 ### `suffix`
 
@@ -159,7 +159,7 @@ The inlined SVG is wrapped in a `<figure>` element, and given a class of `markdo
 
 ### `root`
 
-Directory used to resolve root-relative image URLs starting with `/` (such as `/img/diagram.svg`). Relative to `process.cwd()` if not absolute. When omitted, `remark-inline-svg` checks `process.cwd()` first and falls back to `static/` and `public/`.
+Directory used to resolve root-relative image URLs starting with `/` (such as `/img/diagram.svg`). Relative paths are resolved from `file.cwd`, which defaults to `process.cwd()`.
 
 ## SVGO configuration
 
