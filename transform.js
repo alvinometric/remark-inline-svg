@@ -38,9 +38,9 @@ const inlineSVG = async (node, options) => {
     });
   }
 
-  const [, svgAttrs] = html.match(/<svg (.*?)>/);
+  const [svgTag] = html.match(/<svg.*?(?=\/?>)/);
 
-  html = html.replace(svgAttrs, `${svgAttrs} role="img" aria-hidden="true"`);
+  html = html.replace(svgTag, `${svgTag} role="img" aria-hidden="true"`);
 
   const className = options.className || 'markdown-inline-svg';
 
