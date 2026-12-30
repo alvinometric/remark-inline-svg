@@ -14,10 +14,12 @@ Plugin that takes SVG images in markdown, optimises them with [SVGO](https://git
   - [Installation](#installation)
   - [Install](#install)
   - [Usage](#usage)
+    - [Docusaurus](#docusaurus)
   - [Options](#options)
     - [`suffix`](#suffix)
     - [`replace`](#replace)
     - [`className`](#classname)
+    - [`root`](#root)
   - [SVGO configuration](#svgo-configuration)
 
 ## Installation
@@ -90,13 +92,39 @@ This is a test markdown document.
 Cheers
 ```
 
+### Docusaurus
+
+Because `remark-inline-svg` is ESM-only, load it with dynamic `import()` in an async `docusaurus.config.js` and pass options in a nested array. If your SVGs live in Docusaurus's `static/` directory and are referenced with root-relative paths like `/img/diagram.svg`, set `root: 'static'`:
+
+```js
+module.exports = async function createConfig() {
+  const inlineSVG = (await import('remark-inline-svg')).default;
+
+  return {
+    presets: [
+      [
+        '@docusaurus/preset-classic',
+        {
+          docs: {
+            beforeDefaultRemarkPlugins: [
+              [inlineSVG, { suffix: '.svg', root: 'static' }],
+            ],
+          },
+        },
+      ],
+    ],
+  };
+};
+```
+
 ## Options
 
-| Key                       | Default value         | Description                                                |
-| ------------------------- | --------------------- | ---------------------------------------------------------- |
-| [`suffix`](#suffix)       | `".inline.svg"`       | The plugin only processes SVG files ending with this value |
-| [`replace`](#replace)     | `undefined`           | Lets you replace strings within the SVG file               |
-| [`className`](#className) | `markdown-inline-svg` | class of the wrapper element                               |
+| Key                       | Default value         | Description                                                  |
+| ------------------------- | --------------------- | ------------------------------------------------------------ |
+| [`suffix`](#suffix)       | `".inline.svg"`       | The plugin only processes SVG files ending with this value   |
+| [`replace`](#replace)     | `undefined`           | Lets you replace strings within the SVG file                 |
+| [`className`](#className) | `markdown-inline-svg` | class of the wrapper element                                 |
+| [`root`](#root)           | `process.cwd()`       | Root directory for resolving root-relative `/` image URLs    |
 
 ### `suffix`
 
@@ -128,6 +156,10 @@ The inlined SVG is wrapped in a `<figure>` element, and given a class of `markdo
   </svg>
 </figure>
 ```
+
+### `root`
+
+Directory used to resolve root-relative image URLs starting with `/` (such as `/img/diagram.svg`). Relative to `process.cwd()` if not absolute. When omitted, `remark-inline-svg` checks `process.cwd()` first and falls back to `static/` and `public/`.
 
 ## SVGO configuration
 
