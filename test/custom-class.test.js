@@ -1,5 +1,5 @@
-import { test } from 'uvu';
-import { is } from 'uvu/assert';
+import { test } from 'node:test';
+import { equal } from 'node:assert/strict';
 import { remark } from 'remark';
 import inlineSVG from '../index.js';
 import { readSync } from 'to-vfile';
@@ -20,7 +20,5 @@ Cheers
 test('custom wrapper class', async () => {
   const file = await remark().use(inlineSVG, { className: 'custom-wrapper' }).process(markdown);
 
-  is(file.toString(), customClass);
+  equal(file.toString(), customClass);
 });
-
-test.run();

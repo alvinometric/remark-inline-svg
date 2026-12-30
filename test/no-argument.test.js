@@ -1,5 +1,5 @@
-import { test } from 'uvu';
-import { is } from 'uvu/assert';
+import { test } from 'node:test';
+import { equal } from 'node:assert/strict';
 import { remark } from 'remark';
 import inlineSVG from '../index.js';
 import { readSync } from 'to-vfile';
@@ -20,13 +20,11 @@ Cheers
 test('no argument', async () => {
   const file = await remark().use(inlineSVG).process(markdown);
 
-  is(file.toString(), noArgument);
+  equal(file.toString(), noArgument);
 });
 
 test('no argument, nested file', async () => {
   const file = await remark().use(inlineSVG).process(markdown);
 
-  is(file.toString(), noArgument);
+  equal(file.toString(), noArgument);
 });
-
-test.run();

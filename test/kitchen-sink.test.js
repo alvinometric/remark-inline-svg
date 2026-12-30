@@ -1,5 +1,5 @@
-import { test } from 'uvu';
-import { is } from 'uvu/assert';
+import { test } from 'node:test';
+import { equal } from 'node:assert/strict';
 import { remark } from 'remark';
 import inlineSVG from '../index.js';
 import { readSync } from 'to-vfile';
@@ -28,7 +28,5 @@ test('Kitchen Sink', async () => {
     })
     .process(markdown);
 
-  is(file.toString(), kitchenSink);
+  equal(file.toString(), kitchenSink);
 });
-
-test.run();
